@@ -50,7 +50,7 @@ class Locksmith
 
     public string Combination {private get; set;}
 
-    protected void ReturnContents(string safeContens, SafeOwner owner)
+    protected virtual void ReturnContents(string safeContens, SafeOwner owner)
     {
         owner.ReceiveValuables(safeContens);
     }
@@ -59,7 +59,7 @@ class Locksmith
 class JewelThief : Locksmith
 {
     private string StolenJewels;
-    protected void ReturnContents(string safeContens, SafeOwner owner)
+    protected override void ReturnContents(string safeContens, SafeOwner owner)
     {
         StolenJewels = safeContens;
         Console.WriteLine($"I'm stealing the jewels! I stole: {StolenJewels}");
